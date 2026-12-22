@@ -149,6 +149,15 @@ NSString* const kAPPBackgroundEventDeactivate = @"deactivate";
     NSString* path = [[NSBundle mainBundle]
                       pathForResource:@"appbeep" ofType:@"wav"];
 
+#if defined(SWIFTPM_MODULE_BUNDLE)
+    // Swift Package Manager: bundle resources are copied into the module's
+    // resource bundle instead of the application's main bundle.
+    if (path == nil) {
+        path = [SWIFTPM_MODULE_BUNDLE
+                pathForResource:@"appbeep" ofType:@"wav"];
+    }
+#endif
+
     NSURL* url = [NSURL fileURLWithPath:path];
 
 
